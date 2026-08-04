@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>福井旅行 4日間の旅</title>
+<style>
+  :root {
+    --sea: #0091d5;
+    --sea-dark: #005f8f;
+    --dino: #3aa655;
+    --dino-dark: #23703a;
+    --onsen: #ff8a3d;
+    --onsen-dark: #d9631a;
+    --soba: #8a5a2f;
+    --cream: #fff8ee;
+    --card: #ffffff;
+    --ink: #2b2b2b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Hiragino Maru Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.7;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(135deg, var(--sea) 0%, var(--dino) 55%, var(--onsen) 100%);
+    color: #fff;
+    padding: 70px 20px 90px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: -1px;
+    height: 40px;
+    background: var(--cream);
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  }
+  .hero .emoji-row { font-size: 2.2rem; margin-bottom: 10px; letter-spacing: 8px; }
+  .hero h1 {
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    margin: 10px 0;
+    text-shadow: 2px 2px 0 rgba(0,0,0,0.15);
+  }
+  .hero p.sub {
+    font-size: 1.15rem;
+    background: rgba(255,255,255,0.2);
+    display: inline-block;
+    padding: 8px 22px;
+    border-radius: 999px;
+    margin-top: 10px;
+  }
+  nav.pills {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 26px;
+  }
+  nav.pills a {
+    text-decoration: none;
+    background: rgba(255,255,255,0.9);
+    color: var(--sea-dark);
+    padding: 8px 18px;
+    border-radius: 999px;
+    font-weight: bold;
+    font-size: 0.9rem;
+    box-shadow: 0 3px 0 rgba(0,0,0,0.1);
+    transition: transform 0.15s;
+  }
+  nav.pills a:hover { transform: translateY(-2px); }
+
+  section { padding: 60px 0; }
+  section h2 {
+    font-size: 1.8rem;
+    text-align: center;
+    margin-bottom: 8px;
+  }
+  section h2 .icon { margin-right: 8px; }
+  .lead {
+    text-align: center;
+    color: #666;
+    margin-bottom: 40px;
+  }
+
+  /* Timeline (Day cards) */
+  .day-card {
+    background: var(--card);
+    border-radius: 24px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+    margin-bottom: 28px;
+    overflow: hidden;
+    border: 3px solid transparent;
+  }
+  .day-card .day-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 26px;
+    color: #fff;
+    font-size: 1.3rem;
+    font-weight: bold;
+  }
+  .day-card.day1 .day-head { background: var(--sea); }
+  .day-card.day2 .day-head { background: var(--dino); }
+  .day-card.day3 .day-head { background: #7a5cc2; }
+  .day-card.day4 .day-head { background: var(--onsen); }
+  .day-head .badge {
+    background: rgba(255,255,255,0.25);
+    border-radius: 999px;
+    padding: 4px 14px;
+    font-size: 0.95rem;
+  }
+  .day-body { padding: 22px 26px 26px; }
+  .timeslot {
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    gap: 14px;
+    padding: 10px 0;
+    border-bottom: 1px dashed #eadfca;
+  }
+  .timeslot:last-child { border-bottom: none; }
+  .timeslot .time {
+    font-weight: bold;
+    color: var(--sea-dark);
+    white-space: nowrap;
+  }
+  .timeslot .stay {
+    margin-top: 8px;
+    font-size: 0.9rem;
+    color: #8a5a2f;
+    background: #fff3e0;
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 8px;
+  }
+
+  /* Spot cards */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+  }
+  .spot-card {
+    background: var(--card);
+    border-radius: 20px;
+    padding: 22px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.07);
+    border-top: 6px solid var(--sea);
+  }
+  .spot-card.dino { border-top-color: var(--dino); }
+  .spot-card.temple { border-top-color: #7a5cc2; }
+  .spot-card.coast { border-top-color: var(--onsen); }
+  .spot-card h3 { margin: 0 0 6px; font-size: 1.1rem; }
+  .spot-card .tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    background: #eef6ff;
+    color: var(--sea-dark);
+    padding: 2px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  .spot-card .time-est { font-size: 0.85rem; color: #888; margin-top: 8px; }
+
+  /* Gourmet & stay */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  @media (max-width: 700px) { .two-col { grid-template-columns: 1fr; } }
+  .panel {
+    background: var(--card);
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.07);
+  }
+  .panel h3 { margin-top: 0; color: var(--onsen-dark); }
+  .food-item, .stay-item {
+    display: flex;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid #f1e8d8;
+  }
+  .food-item:last-child, .stay-item:last-child { border-bottom: none; }
+  .food-item .em, .stay-item .em { font-size: 1.4rem; }
+
+  /* Access & checklist */
+  .access-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--card);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.07);
+  }
+  .access-table th, .access-table td {
+    padding: 12px 16px;
+    text-align: left;
+    border-bottom: 1px solid #f1e8d8;
+  }
+  .access-table th { background: var(--sea); color: #fff; }
+  .checklist {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 10px;
+    margin-top: 20px;
+  }
+  .checklist label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--card);
+    padding: 10px 14px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+    font-size: 0.95rem;
+  }
+  .checklist input { width: 18px; height: 18px; accent-color: var(--dino); }
+
+  footer {
+    text-align: center;
+    padding: 30px 20px;
+    color: #999;
+    font-size: 0.85rem;
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="emoji-row">🦕🚗🌊♨️🍥</div>
+    <h1>福井旅行 4日間の旅</h1>
+    <p class="sub">2026年 8月中旬・夏休み ／ 車でめぐる福井県一周プラン</p>
+    <nav class="pills">
+      <a href="#itinerary">📅 旅程</a>
+      <a href="#spots">📍 観光スポット</a>
+      <a href="#food-stay">🍽️ グルメ・宿泊</a>
+      <a href="#access">🎒 アクセス・持ち物</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="itinerary">
+    <h2><span class="icon">📅</span>4日間のタイムライン</h2>
+    <p class="lead">北部の海岸エリアからスタートし、内陸〜県中央部〜南部へと無理なくめぐるルートです。</p>
+
+    <div class="day-card day1">
+      <div class="day-head">Day 1 <span class="badge">あわら・東尋坊エリア</span></div>
+      <div class="day-body">
+        <div class="timeslot"><div class="time">午前</div><div>現地到着 → あわら温泉街を散策</div></div>
+        <div class="timeslot"><div class="time">午後</div><div>東尋坊で断崖絶壁の絶景を観光、遊覧船で海上から眺めるのもおすすめ</div></div>
+        <div class="timeslot"><div class="time">夜</div><div>あわら温泉の宿でゆったり湯めぐり<div class="stay">🏨 宿泊：あわら温泉エリア</div></div></div>
+      </div>
+    </div>
+
+    <div class="day-card day2">
+      <div class="day-head">Day 2 <span class="badge">勝山市・恐竜博物館エリア</span></div>
+      <div class="day-body">
+        <div class="timeslot"><div class="time">午前</div><div>福井県立恐竜博物館をじっくり見学（所要2〜3時間）</div></div>
+        <div class="timeslot"><div class="time">午後</div><div>かつやま恐竜の森で屋外展示を散策、余裕があれば大野城下町へ</div></div>
+        <div class="timeslot"><div class="time">夜</div><div>大野・勝山エリアで宿泊、名水と城下町グルメを堪能<div class="stay">🏨 宿泊：勝山・大野エリア</div></div></div>
+      </div>
+    </div>
+
+    <div class="day-card day3">
+      <div class="day-head">Day 3 <span class="badge">永平寺・一乗谷・福井市内エリア</span></div>
+      <div class="day-body">
+        <div class="timeslot"><div class="time">午前</div><div>曹洞宗大本山 永平寺で座禅・修行の雰囲気を体感</div></div>
+        <div class="timeslot"><div class="time">午後</div><div>一乗谷朝倉氏遺跡で戦国時代の城下町を散策</div></div>
+        <div class="timeslot"><div class="time">夜</div><div>福井市内でソースカツ丼など名物グルメ、市内のホテルに宿泊<div class="stay">🏨 宿泊：福井市内</div></div></div>
+      </div>
+    </div>
+
+    <div class="day-card day4">
+      <div class="day-head">Day 4 <span class="badge">越前海岸・三方五湖エリア</span></div>
+      <div class="day-body">
+        <div class="timeslot"><div class="time">午前</div><div>越前海岸をドライブ、越前がにミュージアムに立ち寄り</div></div>
+        <div class="timeslot"><div class="time">午後</div><div>三方五湖レインボーラインから五色の湖を一望、レイクセンターで休憩</div></div>
+        <div class="timeslot"><div class="time">夕方</div><div>お土産を買って帰路へ</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="spots">
+    <h2><span class="icon">📍</span>観光スポット紹介</h2>
+    <p class="lead">エリアごとの見どころと所要時間の目安です。</p>
+    <div class="grid">
+      <div class="spot-card coast">
+        <span class="tag">北部海岸</span>
+        <h3>東尋坊</h3>
+        <p>柱状節理の断崖が1km以上続く国の天然記念物。遊歩道や遊覧船から大迫力の景色を楽しめる。</p>
+        <div class="time-est">⏱ 所要目安：1.5〜2時間</div>
+      </div>
+      <div class="spot-card coast">
+        <span class="tag">北部海岸</span>
+        <h3>あわら温泉</h3>
+        <p>関西の奥座敷として知られる歴史ある温泉街。日帰り湯めぐりも可能。</p>
+        <div class="time-est">⏱ 所要目安：宿泊込みでゆっくり</div>
+      </div>
+      <div class="spot-card dino">
+        <span class="tag">内陸北部</span>
+        <h3>福井県立恐竜博物館</h3>
+        <p>世界三大恐竜博物館の一つ。実物大の骨格標本や化石発掘体験が人気。</p>
+        <div class="time-est">⏱ 所要目安：2〜3時間</div>
+      </div>
+      <div class="spot-card dino">
+        <span class="tag">内陸北部</span>
+        <h3>かつやま恐竜の森</h3>
+        <p>博物館に隣接する広場。屋外恐竜モニュメントや芝生広場で子どもも楽しめる。</p>
+        <div class="time-est">⏱ 所要目安：1時間</div>
+      </div>
+      <div class="spot-card temple">
+        <span class="tag">県中央部</span>
+        <h3>永平寺</h3>
+        <p>曹洞宗大本山。荘厳な伽藍と杉並木が続く参道が印象的な禅の聖地。</p>
+        <div class="time-est">⏱ 所要目安：1.5時間</div>
+      </div>
+      <div class="spot-card temple">
+        <span class="tag">県中央部</span>
+        <h3>一乗谷朝倉氏遺跡</h3>
+        <p>戦国大名・朝倉氏の城下町跡。復原町並みで当時の暮らしを体感できる。</p>
+        <div class="time-est">⏱ 所要目安：1.5〜2時間</div>
+      </div>
+      <div class="spot-card coast">
+        <span class="tag">南部</span>
+        <h3>越前海岸・越前がにミュージアム</h3>
+        <p>日本海の透き通った海岸線と、越前がにの生態・文化を学べるミュージアム。</p>
+        <div class="time-est">⏱ 所要目安：1.5時間</div>
+      </div>
+      <div class="spot-card coast">
+        <span class="tag">南部</span>
+        <h3>三方五湖（レインボーライン）</h3>
+        <p>色の異なる5つの湖を見渡せる絶景ドライブルート。展望台からの眺めは必見。</p>
+        <div class="time-est">⏱ 所要目安：1.5〜2時間</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="food-stay">
+    <h2><span class="icon">🍽️</span>グルメ・宿泊情報</h2>
+    <div class="two-col">
+      <div class="panel">
+        <h3>🍥 エリア別グルメ</h3>
+        <div class="food-item"><span class="em">🍜</span><div><strong>越前そば</strong>：冷たい出汁と大根おろしが特徴のご当地そば</div></div>
+        <div class="food-item"><span class="em">🍛</span><div><strong>ソースカツ丼</strong>：福井市内の定番B級グルメ</div></div>
+        <div class="food-item"><span class="em">🦀</span><div><strong>越前がに</strong>：越前海岸・三方五湖エリアで味わいたい冬の王様（8月は加工品・専門店グルメもチェック）</div></div>
+        <div class="food-item"><span class="em">🍚</span><div><strong>ソースカツ丼＋名水グルメ</strong>：大野市の名水を使った蕎麦・豆腐料理</div></div>
+      </div>
+      <div class="panel">
+        <h3>🏨 宿泊候補エリア</h3>
+        <div class="stay-item"><span class="em">♨️</span><div><strong>あわら温泉</strong>：Day1泊。温泉宿が多く旅の疲れを癒せる</div></div>
+        <div class="stay-item"><span class="em">🏔️</span><div><strong>勝山・大野エリア</strong>：Day2泊。恐竜博物館観光の拠点に便利</div></div>
+        <div class="stay-item"><span class="em">🏙️</span><div><strong>福井市内</strong>：Day3泊。永平寺・一乗谷から近くグルメも豊富</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="access">
+    <h2><span class="icon">🎒</span>アクセス・持ち物リスト</h2>
+    <p class="lead">車移動を前提としたエリア間の目安移動時間です。</p>
+    <table class="access-table">
+      <thead>
+        <tr><th>区間</th><th>移動手段</th><th>目安時間</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>あわら温泉 → 東尋坊</td><td>車</td><td>約20分</td></tr>
+        <tr><td>東尋坊 → 勝山市（恐竜博物館）</td><td>車</td><td>約1時間</td></tr>
+        <tr><td>勝山市 → 永平寺</td><td>車</td><td>約40分</td></tr>
+        <tr><td>永平寺 → 一乗谷朝倉氏遺跡</td><td>車</td><td>約20分</td></tr>
+        <tr><td>福井市内 → 越前海岸</td><td>車</td><td>約40分</td></tr>
+        <tr><td>越前海岸 → 三方五湖</td><td>車</td><td>約1時間</td></tr>
+      </tbody>
+    </table>
+
+    <h3 style="margin-top:36px; text-align:center;">✅ 持ち物チェックリスト（夏・海&山両対応）</h3>
+    <div class="checklist">
+      <label><input type="checkbox"> 日焼け止め・帽子</label>
+      <label><input type="checkbox"> サングラス</label>
+      <label><input type="checkbox"> 水着・タオル（海岸散策用）</label>
+      <label><input type="checkbox"> 歩きやすい靴</label>
+      <label><input type="checkbox"> 温泉用の着替え</label>
+      <label><input type="checkbox"> モバイルバッテリー</label>
+      <label><input type="checkbox"> 酔い止め（山道・展望台）</label>
+      <label><input type="checkbox"> 虫除けスプレー</label>
+      <label><input type="checkbox"> 車の充電ケーブル／ETCカード</label>
+      <label><input type="checkbox"> 現金・小銭（駐車場・拝観料用）</label>
+      <label><input type="checkbox"> 雨具（夏の夕立対策）</label>
+      <label><input type="checkbox"> カメラ・スマホ</label>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  🦕 福井旅行 4日間の旅 ／ 2026年8月 ／ Have a great trip!
+</footer>
+
+</body>
+</html>
